@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Prediction Module - Sweepstakes Casino</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .wallet-info {
+            display: flex;
+            gap: 2rem;
+            background: #f7f9fc;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid #e1e4e8;
+        }
+
+        .gc-balance, .sc-balance {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gc-icon, .sc-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .gc-icon {
+            background: #ffd700;
+            color: #856404;
+        }
+
+        .sc-icon {
+            background: #c0c0c0;
+            color: #4a5568;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab {
+            padding: 0.75rem 2rem;
+            border: none;
+            background: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            background: #f0f2f5;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Admin Toggle */
+        .admin-toggle {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-toggle button {
+            padding: 0.5rem 1rem;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .admin-toggle button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .event-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .event-status {
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .event-body {
+            padding: 1.5rem;
+        }
+
+        .teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .team {
+            text-align: center;
+            flex: 1;
+        }
+
+        .team-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .multiplier {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .vs {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #999;
+            padding: 0 1rem;
+        }
+
+        .event-time {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-footer {
+            padding: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .entry-limit {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f2f5;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e1e4e8;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .admin-table th {
+            background: #f7f9fc;
+            font-weight: 600;
+        }
+
+        .admin-table tr:hover {
+            background: #f7f9fc;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-scheduled {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status-final {
+            background: #c8e6c9;
+            color: #388e3c;
+        }
+
+        .status-cancelled {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        /* Entry Details */
+        .entry-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .entry-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .status-win {
+            background: #c8e6c9;
+            color: #388e3c;
+        }
+
+        .status-loss {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .prediction-options {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .prediction-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .prediction-option:hover {
+            border-color: #667eea;
+        }
+
+        .prediction-option.selected {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+
+        .amount-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+
+        .limits-info {
+            background: #f7f9fc;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                text-align: center;
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Sports Predictor</div>
+        <div class="wallet-info">
+            <div class="gc-balance">
+                <span class="gc-icon">💰</span>
+                <span id="gcBalance">1,250 GC</span>
+            </div>
+            <div class="sc-balance">
+                <span class="sc-icon">🪙</span>
+                <span id="scBalance">500 SC</span>
+            </div>
+        </div>
+        <div class="user-menu">
+            <div class="admin-toggle">
+                <button id="adminToggle" onclick="toggleAdminMode()">Admin Mode</button>
+            </div>
+            <div class="avatar">JD</div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('hub')">Sports Picks Hub</button>
+            <button class="tab" onclick="switchTab('entries')">My Entries</button>
+            <button class="tab" onclick="switchTab('leaderboard')">Leaderboard</button>
+        </div>
+
+        <!-- Sports Picks Hub (Default View) -->
+        <div id="hubView" style="display: block;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 style="color: white;">Today's Predictions</h2>
+                <span style="color: white;">6 Events Available</span>
+            </div>
+
+            <!-- Event Grid -->
+            <div class="event-grid" id="eventGrid">
+                <!-- Events will be dynamically populated -->
+            </div>
+        </div>
+
+        <!-- My Entries View -->
+        <div id="entriesView" style="display: none;">
+            <h2 style="color: white; margin-bottom: 1rem;">My Prediction Entries</h2>
+            <div class="card">
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">
+                    <button class="btn btn-secondary active">Active (3)</button>
+                    <button class="btn btn-secondary">Settled (5)</button>
+                    <button class="btn btn-secondary">History</button>
+                </div>
+                <div id="entriesList"></div>
+            </div>
+        </div>
+
+        <!-- Admin Panel (Hidden by Default) -->
+        <div id="adminPanel" style="display: none;">
+            <div class="admin-panel">
+                <div class="admin-header">
+                    <h2>Event Management</h2>
+                    <button class="btn btn-primary" onclick="showAddEventModal()">+ Add Event</button>
+                </div>
+
+                <!-- Admin Tabs -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <button class="btn btn-secondary active">Events</button>
+                    <button class="btn btn-secondary">Entries</button>
+                    <button class="btn btn-secondary">Reports</button>
+                    <button class="btn btn-secondary">Settings</button>
+                </div>
+
+                <!-- Events Table -->
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Date/Time</th>
+                            <th>Status</th>
+                            <th>Multipliers</th>
+                            <th>SC Caps</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminEventsTable">
+                        <!-- Admin events will be populated here -->
+                    </tbody>
+                </table>
+
+                <!-- Export Section -->
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                    <h3 style="margin-bottom: 1rem;">Export Reports</h3>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-secondary" onclick="exportReport('csv')">Export as CSV</button>
+                        <button class="btn btn-secondary" onclick="exportReport('entries')">Export Entries</button>
+                        <button class="btn btn-secondary" onclick="exportReport('settlements')">Export Settlements</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prediction Modal -->
+    <div id="predictionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalEventTitle">Make Your Prediction</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div class="teams" id="modalTeams"></div>
+            
+            <div class="prediction-options" id="predictionOptions"></div>
+            
+            <input type="number" class="amount-input" id="predictionAmount" placeholder="Enter amount" min="1" max="500">
+            
+            <div class="limits-info" id="limitsInfo"></div>
+            
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary" style="flex: 1;" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" style="flex: 1;" onclick="submitPrediction()">Place Prediction</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock Data
+        let events = [
+            {
+                id: 1,
+                homeTeam: 'Lakers',
+                awayTeam: 'Warriors',
+                homeMultiplier: 2.5,
+                awayMultiplier: 1.8,
+                status: 'Scheduled',
+                time: '2024-01-20 19:30',
+                scCap: 500,
+                playerCap: 100,
+                totalEntries: 45
+            },
+            {
+                id: 2,
+                homeTeam: 'Chiefs',
+                awayTeam: 'Ravens',
+                homeMultiplier: 1.9,
+                awayMultiplier: 2.2,
+                status: 'Scheduled',
+                time: '2024-01-20 20:15',
+                scCap: 500,
+                playerCap: 100,
+                totalEntries: 32
+            },
+            {
+                id: 3,
+                homeTeam: 'Yankees',
+                awayTeam: 'Red Sox',
+                homeMultiplier: 2.1,
+                awayMultiplier: 1.95,
+                status: 'Scheduled',
+                time: '2024-01-21 13:00',
+                scCap: 500,
+                playerCap: 100,
+                totalEntries: 28
+            }
+        ];
+
+        let entries = [
+            {
+                id: 1,
+                event: 'Lakers vs Warriors',
+                prediction: 'Lakers',
+                amount: 50,
+                multiplier: 2.5,
+                status: 'pending',
+                potentialWin: 125
+            },
+            {
+                id: 2,
+                event: 'Chiefs vs Ravens',
+                prediction: 'Ravens',
+                amount: 25,
+                multiplier: 2.2,
+                status: 'pending',
+                potentialWin: 55
+            },
+            {
+                id: 3,
+                event: 'Yankees vs Red Sox',
+                prediction: 'Yankees',
+                amount: 100,
+                multiplier: 2.1,
+                status: 'win',
+                potentialWin: 210,
+                actualWin: 210
+            }
+        ];
+
+        let isAdminMode = false;
+        let selectedEvent = null;
+        let selectedTeam = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEvents();
+            renderEntries();
+            renderAdminEvents();
+            updateWalletBalances();
+        });
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide views
+            document.getElementById('hubView').style.display = tabName === 'hub' ? 'block' : 'none';
+            document.getElementById('entriesView').style.display = tabName === 'entries' ? 'block' : 'none';
+            
+            // Hide admin panel when switching tabs
+            if (!isAdminMode) {
+                document.getElementById('adminPanel').style.display = 'none';
+            }
+        }
+
+        // Admin Mode Toggle
+        function toggleAdminMode() {
+            isAdminMode = !isAdminMode;
+            const adminBtn = document.getElementById('adminToggle');
+            adminBtn.textContent = isAdminMode ? 'Exit Admin' : 'Admin Mode';
+            adminBtn.classList.toggle('active');
+            
+            if (isAdminMode) {
+                document.getElementById('adminPanel').style.display = 'block';
+                renderAdminEvents();
+            } else {
+                document.getElementById('adminPanel').style.display = 'none';
+            }
+        }
+
+        // Render Events in Hub
+        function renderEvents() {
+            const eventGrid = document.getElementById('eventGrid');
+            eventGrid.innerHTML = '';
+
+            events.forEach(event => {
+                const eventCard = document.createElement('div');
+                eventCard.className = 'event-card';
+                eventCard.onclick = () => showPredictionModal(event);
+
+                eventCard.innerHTML = `
+                    <div class="event-header">
+                        <span>🏀 NBA</span>
+                        <span class="event-status">${event.status}</span>
+                    </div>
+                    <div class="event-body">
+                        <div class="teams">
+                            <div class="team">
+                                <div class="team-name">${event.homeTeam}</div>
+                                <div class="multiplier">x${event.homeMultiplier}</div>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <div class="team-name">${event.awayTeam}</div>
+                                <div class="multiplier">x${event.awayMultiplier}</div>
+                            </div>
+                        </div>
+                        <div class="event-time">
+                            📅 ${event.time}
+                        </div>
+                    </div>
+                    <div class="event-footer">
+                        <div class="entry-limit">
+                            🎯 ${event.totalEntries} entries • Cap: ${event.playerCap} SC
+                        </div>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); showPredictionModal(${JSON.stringify(event).replace(/"/g, '&quot;')})">
+                            Predict
+                        </button>
+                    </div>
+                `;
+
+                eventGrid.appendChild(eventCard);
+            });
+        }
+
+        // Render Entries
+        function renderEntries() {
+            const entriesList = document.getElementById('entriesList');
+            entriesList.innerHTML = '';
+
+            entries.forEach(entry => {
+                const entryDiv = document.createElement('div');
+                entryDiv.className = 'entry-item';
+
+                let statusClass = 'status-pending';
+                if (entry.status === 'win') statusClass = 'status-win';
+                if (entry.status === 'loss') statusClass = 'status-loss';
+
+                entryDiv.innerHTML = `
+                    <div style="flex: 2;">
+                        <div style="font-weight: bold;">${entry.event}</div>
+                        <div style="font-size: 0.9rem; color: #666;">
+                            Prediction: ${entry.prediction} • ${entry.amount} SC @ x${entry.multiplier}
+                        </div>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <span class="entry-status ${statusClass}">${entry.status.toUpperCase()}</span>
+                    </div>
+                    <div style="flex: 1; text-align: right; font-weight: bold;">
+                        ${entry.status === 'win' ? '+' + entry.actualWin : entry.status === 'pending' ? 'Potential: ' + entry.potentialWin + ' SC' : '-' + entry.amount + ' SC'}
+                    </div>
+                `;
+
+                entriesList.appendChild(entryDiv);
+            });
+        }
+
+        // Render Admin Events
+        function renderAdminEvents() {
+            const adminTable = document.getElementById('adminEventsTable');
+            adminTable.innerHTML = '';
+
+            events.forEach(event => {
+                const row = document.createElement('tr');
+                
+                let statusClass = 'status-scheduled';
+                if (event.status === 'Final') statusClass = 'status-final';
+                if (event.status === 'Cancelled') statusClass = 'status-cancelled';
+
+                row.innerHTML = `
+                    <td>${event.homeTeam} vs ${event.awayTeam}</td>
+                    <td>${event.time}</td>
+                    <td><span class="status-badge ${statusClass}">${event.status}</span></td>
+                    <td>${event.homeMultiplier} / ${event.awayMultiplier}</td>
+                    <td>${event.scCap} / ${event.playerCap}</td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 0.25rem 0.75rem;" onclick="editEvent(${event.id})">Edit</button>
+                        <button class="btn btn-secondary" style="padding: 0.25rem 0.75rem;" onclick="viewEntries(${event.id})">Entries</button>
+                    </td>
+                `;
+
+                adminTable.appendChild(row);
+            });
+        }
+
+        // Show Prediction Modal
+        function showPredictionModal(event) {
+            selectedEvent = event;
+            selectedTeam = null;
+            
+            document.getElementById('modalEventTitle').textContent = `${event.homeTeam} vs ${event.awayTeam}`;
+            
+            const modalTeams = document.getElementById('modalTeams');
+            modalTeams.innerHTML = `
+                <div class="team">${event.homeTeam}</div>
+                <div class="vs">VS</div>
+                <div class="team">${event.awayTeam}</div>
+            `;
+            
+            const predictionOptions = document.getElementById('predictionOptions');
+            predictionOptions.innerHTML = `
+                <div class="prediction-option" onclick="selectTeam('${event.homeTeam}')">
+                    <div style="font-weight: bold;">${event.homeTeam}</div>
+                    <div style="color: #667eea;">x${event.homeMultiplier}</div>
+                </div>
+                <div class="prediction-option" onclick="selectTeam('${event.awayTeam}')">
+                    <div style="font-weight: bold;">${event.awayTeam}</div>
+                    <div style="color: #667eea;">x${event.awayMultiplier}</div>
+                </div>
+            `;
+            
+            const limitsInfo = document.getElementById('limitsInfo');
+            limitsInfo.innerHTML = `
+                <strong>Event Limits:</strong><br>
+                • Max per player: ${event.playerCap} SC<br>
+                • Remaining event capacity: ${event.scCap - event.totalEntries} SC
+            `;
+            
+            document.getElementById('predictionModal').classList.add('active');
+        }
+
+        // Select Team
+        function selectTeam(team) {
+            selectedTeam = team;
+            document.querySelectorAll('.prediction-option').forEach(opt => {
+                opt.classList.remove('selected');
+                if (opt.innerHTML.includes(team)) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+
+        // Submit Prediction
+        function submitPrediction() {
+            const amount = document.getElementById('predictionAmount').value;
+            
+            if (!selectedTeam) {
+                alert('Please select a team');
+                return;
+            }
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            
+            // Simulate transaction
+            alert(`Prediction placed successfully!\n\nTeam: ${selectedTeam}\nAmount: ${amount} SC\nPotential Win: ${amount * (selectedTeam === selectedEvent.homeTeam ? selectedEvent.homeMultiplier : selectedEvent.awayMultiplier)} SC`);
+            
+            closeModal();
+            
+            // Add to entries
+            entries.push({
+                id: entries.length + 1,
+                event: `${selectedEvent.homeTeam} vs ${selectedEvent.awayTeam}`,
+                prediction: selectedTeam,
+                amount: parseInt(amount),
+                multiplier: selectedTeam === selectedEvent.homeTeam ? selectedEvent.homeMultiplier : selectedEvent.awayMultiplier,
+                status: 'pending',
+                potentialWin: parseInt(amount) * (selectedTeam === selectedEvent.homeTeam ? selectedEvent.homeMultiplier : selectedEvent.awayMultiplier)
+            });
+            
+            renderEntries();
+            updateWalletBalances();
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('predictionModal').classList.remove('active');
+            selectedEvent = null;
+            selectedTeam = null;
+        }
+
+        // Update Wallet Balances
+        function updateWalletBalances() {
+            // Simulate balance updates
+            document.getElementById('gcBalance').textContent = '1,250 GC';
+            document.getElementById('scBalance').textContent = '500 SC';
+        }
+
+        // Admin Functions
+        function showAddEventModal() {
+            alert('Add Event Modal - Would open form for:\n• League selection\n• Team selection\n• Date/time\n• Multipliers\n• Exposure caps');
+        }
+
+        function editEvent(eventId) {
+            alert(`Edit Event ${eventId} - Would allow modifying:\n• Multipliers\n• Caps\n• Status\n• Event details`);
+        }
+
+        function viewEntries(eventId) {
+            alert(`View Entries for Event ${eventId} - Would show all predictions with:\n• Player details\n• Amounts\n• Status\n• Export option`);
+        }
+
+        function exportReport(type) {
+            alert(`Exporting ${type} report...\n\nThis would generate a CSV with all relevant data including:\n• Player entries\n• Settlements\n• Transaction logs\n• Event details`);
+        }
+
+        // Simulate Auto-grading
+        function simulateGrading() {
+            // In production, this would be triggered by webhooks from sports data API
+            alert('Auto-grading simulation:\n• Checking completed events\n• Calculating wins/losses\n• Processing payouts\n• Updating ledger');
+            
+            // Update some entries to win/loss status
+            entries = entries.map(entry => {
+                if (entry.status === 'pending' && Math.random() > 0.5) {
+                    return {...entry, status: 'win', actualWin: entry.potentialWin};
+                } else if (entry.status === 'pending') {
+                    return {...entry, status: 'loss'};
+                }
+                return entry;
+            });
+            
+            renderEntries();
+        }
+
+        // Simulate Void/Refund
+        function voidEvent() {
+            alert('Event voided - All entries refunded automatically\n• Transaction logs updated\n• Wallet balances restored\n• Ledger entries recorded');
+        }
+
+        // Auto-refresh every 30 seconds (simulated)
+        setInterval(() => {
+            // In production, this would fetch new odds/events from API
+            console.log('Auto-refreshing data from sports API...');
+        }, 30000);
+    </script>
+</body>
+</html>
